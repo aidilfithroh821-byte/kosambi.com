@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Pengunjung</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 1;
+      font-family: Georgia, serif;
+      background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url("foto/foto7.jpg");
+    }
+
+    .banner {
+      background: linear-gradient(to right, #4b6cb7, #182848) url("foto/foto3.jpeg");
+  color: white;
+  text-align: center;
+  padding: 30px;
+    }
+
+   
+    #datetime {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color:white;
+      text-align: center;
+    }
+
+    nav {
+      background: #4e342e;
+      text-align: center;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 15px;
+      font-weight: bold;
+    }
+
+    .content {
+  padding: 30px;
+  background: white;
+  margin: 20px;
+  border-radius: 8px;
+}
+
+.gallery {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  width: 250px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.form {
+  max-width: 400px;
+  margin: auto;
+}
+
+.form input, .form textarea, .form button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+}
+
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+  </style>
+</head>
+<body>
+
+<header class="banner">
+  <h1>Form Pengunjung</h1>
+   <div id="datetime"></div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="sejarah.html">Sejarah</a>
+  <a href="galeri.html">Galeri</a>
+  <a href="from.html">Form</a>
+</nav>
+
+<section class="content">
+   <form method="post" action="">
+        <table align="center" border="1" cellspacing="10">
+            <tr>
+                <td>NIM</td>
+                <td>
+                    <input type="number" name="NIM" required placeholder="Masukkan NIM Anda">
+                </td>
+            </tr>
+
+            <tr>
+                <td>NAMA</td>
+                <td>
+                    <input type="text" name="NAMA" required placeholder="Masukkan Nama Anda">
+                </td>
+            </tr>
+
+            <tr>
+                <td>PASSWORD</td>
+                <td>
+                    <input type="password" name="PASSWORD" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Email</td>
+                <td>
+                    <input type="email" name="EMAIL">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Alamat</td>
+                <td>
+                    <textarea cols="40" rows="3"></textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <td>KOTA</td>
+                <td>
+                    <select name="KOTA">
+                        <option>PILIH KOTA</option>
+                        <option>CENGKARENG</option>
+                        <option>KOSAMBI</option>
+                        <option>CAKUNG</option>
+                        <option>LEBAK WANGI</option>
+                        <option>PONDOK RANJI</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>JENIS KELAMIN</td>
+                <td>
+                    <input type="radio" name="JK"> Laki-Laki
+                    <input type="radio" name="JK"> Perempuan
+                </td>
+            </tr>
+
+            <tr>
+                <td>TANGGAL LAHIR</td>
+                <td>
+                    <input type="date" name="tgl">
+                </td>
+            </tr>
+
+            <tr>
+                <td>JURUSAN</td>
+                <td>
+                    <select size="3">
+                        <option>FAKULTAS HUKUM</option>
+                        <option>FAKULTAS TEKNIK</option>
+                        <option>FAKULTAS HADIST</option>
+                        <option>FAKULTAS INFORMATIKA</option>
+                        <option>FAKULTAS INFORMASI</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>HOBBY</td>
+                <td>
+                    <input type="checkbox"> Mancing <br>
+                    <input type="checkbox"> Futsal <br>
+                    <input type="checkbox"> Game
+                </td>
+            </tr>
+
+            <tr>
+                <td>Upload File</td>
+                <td>
+                    <input type="file">
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="KIRIM">
+                    <input type="reset" value="BATAL">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+</section>
+
+<footer>
+  <p>© 2026 Aidil Fithroh | NIM: 251011701041 | Kelas: 01SIFP014</p>
+</footer>
+<script>
+  function updateDateTime() {
+    const now = new Date();
+
+    const hari = [
+      "Minggu",
+      "Senin",
+      "Selasa",
+      "Rabu",
+      "Kamis",
+      "Jumat",
+      "Sabtu"
+    ];
+
+    const bulan = [
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober",
+      "November",
+      "Desember"
+    ];
+
+    const namaHari = hari[now.getDay()];
+    const tanggal = now.getDate();
+    const namaBulan = bulan[now.getMonth()];
+    const tahun = now.getFullYear();
+
+    const jam = String(now.getHours()).padStart(2, "0");
+    const menit = String(now.getMinutes()).padStart(2, "0");
+    const detik = String(now.getSeconds()).padStart(2, "0");
+
+    document.getElementById("datetime").innerHTML =
+      `${namaHari}, ${tanggal} ${namaBulan} ${tahun}<br>
+       ${jam}:${menit}:${detik} WIB`;
+  }
+
+  setInterval(updateDateTime, 1000);
+  updateDateTime();
+</script>
+
+</body>
+</html>

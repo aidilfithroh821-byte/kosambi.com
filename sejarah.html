@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Sejarah Duri Kosambi</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url("foto/foto7.jpg");
+    }
+
+    .banner {
+      background: linear-gradient(to right, #4b6cb7, #182848) url("foto/foto3.jpeg");
+  color: white;
+  text-align: center;
+  padding: 30px;
+    }
+
+   
+    #datetime {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color:white;
+      text-align: center;
+    }
+
+    nav {
+      background: #4e342e;
+      text-align: center;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 15px;
+      font-weight: bold;
+    }
+
+    .content {
+  padding: 30px;
+  background: white;
+  margin: 20px;
+  border-radius: 8px;
+  text-align: justify;
+}
+
+.gallery {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  width: 250px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.form {
+  max-width: 400px;
+  margin: auto;
+}
+
+.form input, .form textarea, .form button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+}
+
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+  </style>
+</head>
+<body>
+
+<header class="banner">
+  <h1>Sejarah Duri Kosambi</h1>
+   <div id="datetime"></div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="sejarah.html">Sejarah</a>
+  <a href="galeri.html">Galeri</a>
+  <a href="from.html">Form</a>
+</nav>
+
+<section class="content">
+    <img src="foto/foto5.jpg" width="300" height="220">
+    <img src="foto/foto6.jpg" width="300" height="220">
+    <img src="foto/foto7.jpg" width="300" height="220">
+    
+  <p>
+    Duri Kosambi merupakan salah satu kelurahan di Kecamatan
+    Cengkareng, Jakarta Barat. Nama Duri Kosambi berasal dari
+    banyaknya pohon kosambi yang tumbuh di wilayah ini pada
+    masa lalu.
+  </p>
+
+  <p>
+    Pada zaman kolonial Belanda, wilayah ini dikenal sebagai
+    daerah perkebunan dan permukiman penduduk. Seiring
+    perkembangan Jakarta, Duri Kosambi berkembang menjadi
+    kawasan pemukiman padat dan pusat aktivitas masyarakat.
+  </p>
+</section>
+
+<footer>
+  <p>© 2026 Aidil Fithroh | NIM: 251011701041 | Kelas: 01SIFP014</p>
+</footer>
+<script>
+  function updateDateTime() {
+    const now = new Date();
+
+    const hari = [
+      "Minggu",
+      "Senin",
+      "Selasa",
+      "Rabu",
+      "Kamis",
+      "Jumat",
+      "Sabtu"
+    ];
+
+    const bulan = [
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober",
+      "November",
+      "Desember"
+    ];
+
+    const namaHari = hari[now.getDay()];
+    const tanggal = now.getDate();
+    const namaBulan = bulan[now.getMonth()];
+    const tahun = now.getFullYear();
+
+    const jam = String(now.getHours()).padStart(2, "0");
+    const menit = String(now.getMinutes()).padStart(2, "0");
+    const detik = String(now.getSeconds()).padStart(2, "0");
+
+    document.getElementById("datetime").innerHTML =
+      `${namaHari}, ${tanggal} ${namaBulan} ${tahun}<br>
+       ${jam}:${menit}:${detik} WIB`;
+  }
+
+  setInterval(updateDateTime, 1000);
+  updateDateTime();
+</script>
+
+</body>
+</html>
